@@ -1,0 +1,1021 @@
+/* ============================================================
+   stil.css - Glavni stylesheet za SecondHand Store
+   Dark tema sa narandžastim akcentima
+   ============================================================ */
+
+/* ---- CSS Varijable (boje, fontovi, razmaci) ---- */
+:root {
+    --boja-pozadina:     #0f0f0f;    /* Tamna pozadina stranice */
+    --boja-kartica:      #1a1a1a;    /* Pozadina kartica i panela */
+    --boja-panel:        #222222;    /* Nešto svjetliji panel */
+    --boja-ivica:        #2e2e2e;    /* Boja bordura */
+    --boja-akcenat:      #ff6b00;    /* Narandžasta - glavna akcentna boja */
+    --boja-akcenat-tamna:#cc5500;    /* Tamnija narandžasta za hover */
+    --boja-tekst:        #e8e8e8;    /* Glavni bijeli tekst */
+    --boja-tekst-sivo:   #888888;    /* Sivi tekst za sporedne informacije */
+    --boja-uspjeh:       #2ecc71;    /* Zelena za uspješne poruke */
+    --boja-greska:       #e74c3c;    /* Crvena za greške */
+    --font-glavni:       'Rajdhani', sans-serif;   /* Font za naslove */
+    --font-tekst:        'Nunito', sans-serif;     /* Font za tekst */
+    --zaobljenje:        10px;       /* Border radius za kartice */
+    --sjena:             0 4px 20px rgba(0, 0, 0, 0.5); /* Sjena kartica */
+    --animacija:         0.25s ease; /* Standardno trajanje animacije */
+}
+
+/* ---- Google Fonts import ---- */
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Nunito:wght@300;400;600&display=swap');
+
+/* ---- Reset i osnove ---- */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    font-family: var(--font-tekst);
+    background-color: var(--boja-pozadina);
+    color: var(--boja-tekst);
+    overflow-x: hidden;
+}
+
+/* ---- Scrollbar styling (WebKit) ---- */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--boja-pozadina); }
+::-webkit-scrollbar-thumb { background: var(--boja-ivica); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--boja-akcenat); }
+
+/* ============================================================
+   EKRAN ZA PRIJAVU / REGISTRACIJU
+   ============================================================ */
+
+/* Cijeli ekran overlay za login formu */
+#auth-ekran {
+    position: fixed;
+    inset: 0;                        /* top/right/bottom/left = 0 */
+    background: var(--boja-pozadina);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+/* Kontejner login forme */
+.auth-box {
+    background: var(--boja-kartica);
+    border: 1px solid var(--boja-ivica);
+    border-radius: 16px;
+    padding: 40px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: var(--sjena);
+    animation: slideIn 0.4s ease;
+}
+
+/* Naslov login stranice */
+.auth-logo {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-logo h1 {
+    font-family: var(--font-glavni);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--boja-akcenat);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.auth-logo p {
+    color: var(--boja-tekst-sivo);
+    font-size: 0.85rem;
+    margin-top: 5px;
+}
+
+/* Tabovi za prelaz između login i registracije */
+.auth-tabovi {
+    display: flex;
+    border-bottom: 1px solid var(--boja-ivica);
+    margin-bottom: 25px;
+}
+
+.auth-tab {
+    flex: 1;
+    padding: 10px;
+    background: none;
+    border: none;
+    color: var(--boja-tekst-sivo);
+    font-family: var(--font-tekst);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: color var(--animacija);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+}
+
+.auth-tab.aktivan {
+    color: var(--boja-akcenat);
+    border-bottom-color: var(--boja-akcenat);
+}
+
+/* Forma u auth ekranu */
+.auth-forma {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Grupiranje labela i inputa */
+.form-grupa {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-grupa label {
+    font-size: 0.82rem;
+    color: var(--boja-tekst-sivo);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.form-grupa input {
+    background: var(--boja-panel);
+    border: 1px solid var(--boja-ivica);
+    border-radius: var(--zaobljenje);
+    padding: 12px 15px;
+    color: var(--boja-tekst);
+    font-family: var(--font-tekst);
+    font-size: 0.95rem;
+    transition: border-color var(--animacija);
+    outline: none;
+}
+
+.form-grupa input:focus {
+    border-color: var(--boja-akcenat);
+}
+
+/* Dva inputa u jednom redu (ime i prezime) */
+.form-red {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    min-width: 0;  /* Spriječava overflow iz flex/grid roditelja */
+}
+
+/* Osiguraj da inputi unutar form-red ne idu van okvira */
+.form-red .form-grupa {
+    min-width: 0;
+    overflow: hidden;
+}
+
+.form-red .form-grupa input {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Gumb za submit */
+.btn-submit {
+    background: var(--boja-akcenat);
+    color: #fff;
+    border: none;
+    border-radius: var(--zaobljenje);
+    padding: 13px;
+    font-family: var(--font-glavni);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background var(--animacija), transform var(--animacija);
+    margin-top: 5px;
+}
+
+.btn-submit:hover { background: var(--boja-akcenat-tamna); transform: translateY(-1px); }
+.btn-submit:active { transform: translateY(0); }
+
+/* Poruka o grešci ili uspjehu ispod forme */
+.auth-poruka {
+    text-align: center;
+    font-size: 0.88rem;
+    padding: 8px;
+    border-radius: 6px;
+    display: none;  /* Skriven dok se ne treba prikazati */
+}
+
+.auth-poruka.greska  { display: block; background: rgba(231, 76, 60, 0.15); color: var(--boja-greska); }
+.auth-poruka.uspjeh  { display: block; background: rgba(46, 204, 113, 0.15); color: var(--boja-uspjeh); }
+
+/* ============================================================
+   GLAVNA APLIKACIJA
+   ============================================================ */
+
+/* Wrapper koji sadrži cijelu aplikaciju */
+#app {
+    display: none;       /* Skriven dok korisnik nije prijavljen */
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ---- Header (gornji dio) ---- */
+#header {
+    background: var(--boja-kartica);
+    border-bottom: 1px solid var(--boja-ivica);
+    padding: 0 20px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Logo u headeru */
+.header-logo {
+    font-family: var(--font-glavni);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--boja-akcenat);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Navigacijski tabovi koji se pojavljuju unutar headera (Odjeća, Tech...) */
+#nav-kategorije {
+    display: none;      /* Skriven dok nije aktivan Kupovina tab */
+    gap: 5px;
+}
+
+#nav-kategorije.vidljiv {
+    display: flex;
+}
+
+.nav-kat-btn {
+    background: none;
+    border: 1px solid var(--boja-ivica);
+    color: var(--boja-tekst-sivo);
+    padding: 7px 16px;
+    border-radius: 20px;
+    font-family: var(--font-tekst);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all var(--animacija);
+}
+
+.nav-kat-btn:hover,
+.nav-kat-btn.aktivan {
+    background: var(--boja-akcenat);
+    border-color: var(--boja-akcenat);
+    color: #fff;
+}
+
+/* Korisničko ime u headeru */
+.header-korisnik {
+    font-size: 0.85rem;
+    color: var(--boja-tekst-sivo);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.header-korisnik span {
+    color: var(--boja-tekst);
+    font-weight: 600;
+}
+
+/* Gumb za odjavu */
+.btn-odjava {
+    background: none;
+    border: 1px solid var(--boja-ivica);
+    color: var(--boja-tekst-sivo);
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    cursor: pointer;
+    transition: all var(--animacija);
+}
+
+.btn-odjava:hover {
+    border-color: var(--boja-greska);
+    color: var(--boja-greska);
+}
+
+/* ---- Glavni sadržaj ---- */
+#sadrzaj {
+    flex: 1;
+    padding: 25px 20px 100px;   /* Bottom padding zbog fiksne navigacije */
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* ---- Naslovi sekcija ---- */
+.sekcija-naslov {
+    font-family: var(--font-glavni);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--boja-tekst);
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--boja-ivica);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Narandžasta crta kao akcenat ispred naslova */
+.sekcija-naslov::before {
+    content: '';
+    display: inline-block;
+    width: 4px;
+    height: 22px;
+    background: var(--boja-akcenat);
+    border-radius: 2px;
+}
+
+/* ---- Grid za artikle ---- */
+.artikli-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+/* ---- Kartica artikla ---- */
+.artikal-kartica {
+    background: var(--boja-kartica);
+    border: 1px solid var(--boja-ivica);
+    border-radius: var(--zaobljenje);
+    overflow: hidden;
+    transition: transform var(--animacija), box-shadow var(--animacija), border-color var(--animacija);
+    display: flex;
+    flex-direction: column;
+}
+
+.artikal-kartica:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(255, 107, 0, 0.1);
+    border-color: rgba(255, 107, 0, 0.3);
+}
+
+/* Placeholder prostor za sliku (dok nema pravih slika) */
+.artikal-slika {
+    width: 100%;
+    aspect-ratio: 4/3;              /* Omjer 4:3 za sve slike */
+    background: var(--boja-panel);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--boja-tekst-sivo);
+    font-size: 2.5rem;
+    border-bottom: 1px solid var(--boja-ivica);
+}
+
+/* Prostor s tekstualnim informacijama o artiklu */
+.artikal-info {
+    padding: 15px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.artikal-naziv {
+    font-family: var(--font-glavni);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--boja-tekst);
+    line-height: 1.3;
+}
+
+.artikal-opis {
+    font-size: 0.82rem;
+    color: var(--boja-tekst-sivo);
+    line-height: 1.5;
+    flex: 1;
+}
+
+/* Footer kartice sa cijenom i dugmetom */
+.artikal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.artikal-cijena {
+    font-family: var(--font-glavni);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--boja-akcenat);
+}
+
+/* Dugme "Dodaj u košaricu" */
+.btn-dodaj {
+    background: var(--boja-akcenat);
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 7px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background var(--animacija), transform var(--animacija);
+    white-space: nowrap;
+}
+
+.btn-dodaj:hover { background: var(--boja-akcenat-tamna); }
+.btn-dodaj:active { transform: scale(0.96); }
+
+/* Kada je artikal dodan - disabled stanje */
+.btn-dodaj:disabled {
+    background: var(--boja-ivica);
+    color: var(--boja-tekst-sivo);
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ---- Prikaz balansa ---- */
+.balans-kartica {
+    background: var(--boja-kartica);
+    border: 1px solid var(--boja-ivica);
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.balans-iznos {
+    font-family: var(--font-glavni);
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--boja-akcenat);
+    margin: 15px 0;
+    letter-spacing: 2px;
+}
+
+.balans-opis {
+    color: var(--boja-tekst-sivo);
+    font-size: 0.9rem;
+}
+
+.balans-ikona {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+
+/* ---- Košarica ---- */
+.kosarica-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Jedna stavka u košarici */
+.kosarica-stavka {
+    background: var(--boja-kartica);
+    border: 1px solid var(--boja-ivica);
+    border-radius: var(--zaobljenje);
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Miniaturna slika stavke u košarici */
+.kosarica-slika {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    background: var(--boja-panel);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.kosarica-info {
+    flex: 1;
+}
+
+.kosarica-naziv {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.kosarica-cijena {
+    color: var(--boja-akcenat);
+    font-family: var(--font-glavni);
+    font-size: 1rem;
+    font-weight: 700;
+    margin-top: 3px;
+}
+
+/* Gumb za uklanjanje iz košarice */
+.btn-ukloni {
+    background: none;
+    border: 1px solid var(--boja-ivica);
+    color: var(--boja-tekst-sivo);
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all var(--animacija);
+    white-space: nowrap;
+}
+
+.btn-ukloni:hover {
+    border-color: var(--boja-greska);
+    color: var(--boja-greska);
+    background: rgba(231, 76, 60, 0.08);
+}
+
+/* Ukupna cijena na dnu košarice */
+.kosarica-ukupno {
+    background: var(--boja-kartica);
+    border: 1px solid var(--boja-akcenat);
+    border-radius: var(--zaobljenje);
+    padding: 20px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.kosarica-ukupno span:first-child {
+    font-family: var(--font-glavni);
+    font-size: 1.1rem;
+    color: var(--boja-tekst-sivo);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.kosarica-ukupno-iznos {
+    font-family: var(--font-glavni);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--boja-akcenat);
+}
+
+/* Prazna košarica poruka */
+.prazno-stanje {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--boja-tekst-sivo);
+}
+
+.prazno-stanje .ikona {
+    font-size: 4rem;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.prazno-stanje p {
+    font-size: 1rem;
+}
+
+/* ============================================================
+   PROFIL TAB
+   ============================================================ */
+
+/* Gornji dio profila - avatar, ime, email */
+.profil-header {
+    background: var(--boja-kartica);
+    border: 1px solid var(--boja-ivica);
+    border-radius: 16px;
+    padding: 30px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+/* Krug sa inicijalima korisnika umjesto slike */
+.profil-avatar {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: var(--boja-akcenat);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-glavni);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+    letter-spacing: 1px;
+}
+
+.profil-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.profil-ime {
+    font-family: var(--font-glavni);
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--boja-tekst);
+    margin-bottom: 4px;
+}
+
+.profil-email {
+    font-size: 0.88rem;
+    color: var(--boja-tekst-sivo);
+    word-break: break-all;   /* Sprječava overflow dugačkih emaila */
+}
+
+/* Pill koji pokazuje broj oglasa / limit */
+.profil-plan {
+    text-align: right;
+    flex-shrink: 0;
+}
+
+.plan-badge {
+    display: inline-block;
+    background: var(--boja-panel);
+    border: 1px solid var(--boja-ivica);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-size: 0.78rem;
+    color: var(--boja-tekst-sivo);
+    margin-bottom: 6px;
+}
+
+/* Prikaz X/3 oglasa */
+.plan-brojac {
+    font-family: var(--font-glavni);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--boja-akcenat);
+    line-height: 1;
+}
+
+.plan-brojac span {
+    font-size: 0.9rem;
+    color: var(--boja-tekst-sivo);
+    font-family: var(--font-tekst);
+    font-weight: 400;
+}
+
+/* ---- Sekcija s oglasima korisnika ---- */
+.moji-oglasi-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+/* Jedna kartica oglasa na profilu */
+.moj-oglas-kartica {
+    background: var(--boja-kartica);
+    border: 1px solid var(--boja-ivica);
+    border-radius: var(--zaobljenje);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    transition: border-color var(--animacija);
+}
+
+.moj-oglas-kartica:hover {
+    border-color: rgba(255, 107, 0, 0.25);
+}
+
+/* Kategorija badge na oglacu */
+.oglas-kategorija-tag {
+    background: rgba(255, 107, 0, 0.12);
+    color: var(--boja-akcenat);
+    border-radius: 6px;
+    padding: 3px 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.oglas-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.oglas-naziv {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--boja-tekst);
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;   /* Skrati predugačke nazive s "..." */
+}
+
+.oglas-meta {
+    font-size: 0.8rem;
+    color: var(--boja-tekst-sivo);
+    display: flex;
+    gap: 12px;
+}
+
+.oglas-cijena-tag {
+    font-family: var(--font-glavni);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--boja-akcenat);
+    white-space: nowrap;
+}
+
+/* Gumb za brisanje oglasa */
+.btn-brisi-oglas {
+    background: none;
+    border: 1px solid var(--boja-ivica);
+    color: var(--boja-tekst-sivo);
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all var(--animacija);
+    white-space: nowrap;
+}
+
+.btn-brisi-oglas:hover {
+    border-color: var(--boja-greska);
+    color: var(--boja-greska);
+    background: rgba(231, 76, 60, 0.08);
+}
+
+/* ---- Forma za dodavanje novog oglasa ---- */
+.novi-oglas-forma {
+    background: var(--boja-kartica);
+    border: 1px solid var(--boja-ivica);
+    border-radius: 16px;
+    padding: 25px;
+}
+
+.novi-oglas-forma h3 {
+    font-family: var(--font-glavni);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--boja-tekst);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.novi-oglas-forma .forma-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+/* Na malim ekranima forma ide u jedan stupac */
+@media (max-width: 500px) {
+    .novi-oglas-forma .forma-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profil-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .profil-plan {
+        text-align: center;
+    }
+}
+
+/* Select za kategoriju u formi */
+.form-grupa select {
+    background: var(--boja-panel);
+    border: 1px solid var(--boja-ivica);
+    border-radius: var(--zaobljenje);
+    padding: 12px 15px;
+    color: var(--boja-tekst);
+    font-family: var(--font-tekst);
+    font-size: 0.95rem;
+    transition: border-color var(--animacija);
+    outline: none;
+    width: 100%;
+    cursor: pointer;
+    appearance: none;   /* Ukloni default strelicu browsera */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23888' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+}
+
+.form-grupa select:focus {
+    border-color: var(--boja-akcenat);
+}
+
+/* Textarea za opis oglasa */
+.form-grupa textarea {
+    background: var(--boja-panel);
+    border: 1px solid var(--boja-ivica);
+    border-radius: var(--zaobljenje);
+    padding: 12px 15px;
+    color: var(--boja-tekst);
+    font-family: var(--font-tekst);
+    font-size: 0.95rem;
+    transition: border-color var(--animacija);
+    outline: none;
+    width: 100%;
+    resize: vertical;   /* Dozvoli samo vertikalni resize */
+    min-height: 80px;
+}
+
+.form-grupa textarea:focus {
+    border-color: var(--boja-akcenat);
+}
+
+/* Premium banner - prikazuje se kad korisnik dostigne limit */
+.premium-banner {
+    background: linear-gradient(135deg, rgba(255,107,0,0.15), rgba(255,107,0,0.05));
+    border: 1px solid var(--boja-akcenat);
+    border-radius: 12px;
+    padding: 20px 25px;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.premium-banner h3 {
+    font-family: var(--font-glavni);
+    font-size: 1.2rem;
+    color: var(--boja-akcenat);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+
+.premium-banner p {
+    font-size: 0.88rem;
+    color: var(--boja-tekst-sivo);
+    line-height: 1.5;
+}
+
+.premium-banner .premium-ikona {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    display: block;
+}
+
+/* ============================================================
+   DONJA NAVIGACIJA (Bottom Nav Bar)
+   Fiksirana na dnu ekrana poput mobilne navigacije
+   ============================================================ */
+#donja-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--boja-kartica);
+    border-top: 1px solid var(--boja-ivica);
+    display: flex;
+    z-index: 200;
+    height: 65px;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Svaki gumb u donjoj navigaciji */
+.nav-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--boja-tekst-sivo);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: pointer;
+    transition: color var(--animacija), background var(--animacija);
+    position: relative;
+    font-family: var(--font-tekst);
+}
+
+.nav-btn:hover {
+    background: rgba(255, 107, 0, 0.05);
+}
+
+/* Aktivni tab u navigaciji */
+.nav-btn.aktivan {
+    color: var(--boja-akcenat);
+}
+
+/* Ikonica u nav gumbu */
+.nav-btn .nav-ikona {
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+/* Tekst ispod ikonice */
+.nav-btn .nav-tekst {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+/* Badge (broj) na košarici */
+.nav-badge {
+    position: absolute;
+    top: 8px;
+    right: calc(50% - 18px);
+    background: var(--boja-akcenat);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 10px;
+    min-width: 16px;
+    text-align: center;
+    display: none;  /* Skriven dok nema artikala u košarici */
+}
+
+/* Prikaži badge samo kad ima stavki */
+.nav-badge.vidljiv {
+    display: block;
+}
+
+/* ============================================================
+   TOAST NOTIFIKACIJA (popup poruka)
+   ============================================================ */
+#toast {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--boja-panel);
+    border: 1px solid var(--boja-ivica);
+    color: var(--boja-tekst);
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    z-index: 500;
+    opacity: 0;
+    transition: opacity 0.3s, transform 0.3s;
+    pointer-events: none;
+    white-space: nowrap;
+    box-shadow: var(--sjena);
+}
+
+/* Klasa koja prikazuje toast */
+#toast.vidljiv {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ---- Loader spinner ---- */
+.loader {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px;
+    color: var(--boja-tekst-sivo);
+    font-size: 0.9rem;
+    gap: 10px;
+}
+
+.spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--boja-ivica);
+    border-top-color: var(--boja-akcenat);
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+/* ============================================================
+   ANIMACIJE
+   ============================================================ */
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.artikal-kartica { animation: fadeIn 0.3s ease; }
+
+/* ============================================================
+   RESPONSIVNOST
+   ============================================================ */
+@media (max-width: 600px) {
+    #sadrzaj { padding: 20px 15px 90px; }
+    .artikli-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+    .auth-box { padding: 30px 25px; }
+    .balans-iznos { font-size: 2.5rem; }
+}

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecondHand Store</title>
+
+    <!-- Google Fonts - učitaj fontove iz clouda -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Naši CSS stilovi -->
+    <link rel="stylesheet" href="css/stil.css">
+</head>
+<body>
+
+    <!-- ============================================================
+         EKRAN ZA PRIJAVU / REGISTRACIJU
+         Vidljiv dok korisnik nije prijavljen
+    ============================================================ -->
+    <div id="auth-ekran">
+        <div class="auth-box">
+
+            <!-- Logo -->
+            <div class="auth-logo">
+                <h1>SecondHand</h1>
+                <p>Online prodavnica polovnih artikala</p>
+            </div>
+
+            <!-- Tabovi za prebacivanje između prijave i registracije -->
+            <div class="auth-tabovi">
+                <button class="auth-tab aktivan" data-forma="login-forma">Prijava</button>
+                <button class="auth-tab" data-forma="reg-forma">Registracija</button>
+            </div>
+
+            <!-- FORMA: Prijava -->
+            <form id="login-forma" class="auth-forma">
+                <div class="form-grupa">
+                    <label for="login-email">Email adresa</label>
+                    <input 
+                        type="email" 
+                        id="login-email" 
+                        placeholder="vas@email.com"
+                        required
+                        autocomplete="email"
+                    >
+                </div>
+                <div class="form-grupa">
+                    <label for="login-lozinka">Lozinka</label>
+                    <input 
+                        type="password" 
+                        id="login-lozinka" 
+                        placeholder="Unesite lozinku"
+                        required
+                        autocomplete="current-password"
+                    >
+                </div>
+                <button type="submit" class="btn-submit">Prijavi se</button>
+            </form>
+
+            <!-- FORMA: Registracija (skrivena po defaultu) -->
+            <form id="reg-forma" class="auth-forma" style="display:none">
+                <!-- Ime i prezime u jednom redu -->
+                <div class="form-red">
+                    <div class="form-grupa">
+                        <label for="reg-ime">Ime</label>
+                        <input type="text" id="reg-ime" placeholder="Vaše ime" required>
+                    </div>
+                    <div class="form-grupa">
+                        <label for="reg-prezime">Prezime</label>
+                        <input type="text" id="reg-prezime" placeholder="Vaše prezime" required>
+                    </div>
+                </div>
+                <div class="form-grupa">
+                    <label for="reg-email">Email adresa</label>
+                    <input type="email" id="reg-email" placeholder="vas@email.com" required>
+                </div>
+                <div class="form-grupa">
+                    <label for="reg-lozinka">Lozinka</label>
+                    <input type="password" id="reg-lozinka" placeholder="Min. 6 karaktera" required>
+                </div>
+                <button type="submit" class="btn-submit">Kreiraj nalog</button>
+            </form>
+
+            <!-- Poruka o grešci ili uspjehu (JS je popunjava) -->
+            <div id="auth-poruka" class="auth-poruka"></div>
+
+        </div>
+    </div><!-- /auth-ekran -->
+
+
+    <!-- ============================================================
+         GLAVNA APLIKACIJA
+         Skrivena dok korisnik nije prijavljen, JS je prikazuje
+    ============================================================ -->
+    <div id="app">
+
+        <!-- ---- Header / Gornja traka ---- -->
+        <header id="header">
+            <!-- Logo -->
+            <div class="header-logo">SecondHand</div>
+
+            <!-- Kategorijska navigacija (prikazuje se samo na Kupovina tabu) -->
+            <nav id="nav-kategorije">
+                <button class="nav-kat-btn aktivan" data-slug="odjeca"     onclick="promijeniKategoriju('odjeca')">Odjeća</button>
+                <button class="nav-kat-btn"          data-slug="tehnologija" onclick="promijeniKategoriju('tehnologija')">Tehnologija</button>
+                <button class="nav-kat-btn"          data-slug="nakit"      onclick="promijeniKategoriju('nakit')">Nakit</button>
+                <button class="nav-kat-btn"          data-slug="sport"      onclick="promijeniKategoriju('sport')">Sport</button>
+            </nav>
+
+            <!-- Ime korisnika i dugme za odjavu -->
+            <div class="header-korisnik">
+                <span id="ime-korisnika"></span>
+                <button class="btn-odjava" onclick="odjavaKorisnika()">Odjava</button>
+            </div>
+        </header>
+
+        <!-- ---- Glavni sadržaj (JS ga mijenja) ---- -->
+        <main id="sadrzaj">
+            <!-- Sadržaj se dinamički učitava putem JavaScript-a -->
+        </main>
+
+        <!-- ---- Donja navigacija ---- -->
+        <nav id="donja-nav">
+            <!-- Kupovina tab -->
+            <button class="nav-btn aktivan" data-tab="kupovina" onclick="ucitajTab('kupovina')">
+                <span class="nav-ikona">🛍️</span>
+                <span class="nav-tekst">Kupovina</span>
+            </button>
+
+            <!-- Novac tab -->
+            <button class="nav-btn" data-tab="novac" onclick="ucitajTab('novac')">
+                <span class="nav-ikona">💰</span>
+                <span class="nav-tekst">Novac</span>
+            </button>
+
+            <!-- Košarica tab sa badge za broj artikala -->
+            <button class="nav-btn" data-tab="kosarica" onclick="ucitajTab('kosarica')">
+                <span class="nav-ikona">🛒</span>
+                <span class="nav-tekst">Košara</span>
+                <!-- Badge prikazuje broj artikala u košarici -->
+                <span class="nav-badge" id="kosarica-badge">0</span>
+            </button>
+
+            <!-- Profil tab -->
+            <button class="nav-btn" data-tab="profil" onclick="ucitajTab('profil')">
+                <span class="nav-ikona">👤</span>
+                <span class="nav-tekst">Vaš profil</span>
+            </button>
+        </nav>
+
+    </div><!-- /app -->
+
+
+    <!-- ============================================================
+         TOAST NOTIFIKACIJA
+         Kratka popup poruka (JS je kontroliše)
+    ============================================================ -->
+    <div id="toast"></div>
+
+
+    <!-- Naš JavaScript fajl - na kraju body-ja da HTML bude spreman -->
+    <script src="js/app.js"></script>
+
+</body>
+</html>
